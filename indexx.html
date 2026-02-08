@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine?</title>
+
+<style>
+body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffe6eb;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.box {
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    color: #e6005c;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#yes {
+    background-color: #ff4d79;
+    color: white;
+}
+
+#no {
+    background-color: #999;
+    color: white;
+    position: absolute;
+}
+
+#gif {
+    display: none;
+    margin-top: 20px;
+}
+
+img {
+    width: 250px;
+    border-radius: 10px;
+}
+
+/* ❤️ HEARTS */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Will you be my Valentine, Sharu? 💖</h1>
+
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+
+    <div id="gif">
+        <h2>I knew it 😌💘</h2>
+        <img src="https://media.giphy.com/media/10MYt5jPR6QX5pnqM/giphy.gif" alt="Cute Gif">
+        <p>You make my world brighter ❤️</p>
+    </div>
+</div>
+
+<script>
+const noButton = document.getElementById("no");
+const yesButton = document.getElementById("yes");
+const gifDiv = document.getElementById("gif");
+
+noButton.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+});
+
+yesButton.addEventListener("click", () => {
+    gifDiv.style.display = "block";
+    startHearts();
+});
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
